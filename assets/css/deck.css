@@ -1,0 +1,75 @@
+.deck {
+  background-color: grey;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #64d583;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 20px;
+  width: 325px;
+  height: 205px;
+  position: relative;
+}
+
+.deck__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.deck_color_green {
+  background-color: #64d583;
+}
+
+.deck_color_blue {
+  background-color: #91a8f9;
+}
+.deck_color_pink {
+  background-color: #ee92d7;
+}
+.deck_color_purple {
+  background-color: #aa8ef0;
+}
+.deck_color_orange {
+  background-color: #ee955e;
+}
+.deck_color_yellow {
+  background-color: #f5d770;
+}
+
+.deck__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.deck__row {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.deck__count {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.deck__delete-btn {
+  background: url("../images/delete.svg") no-repeat center;
+  opacity: 50%;
+  background-color: transparent;
+  background-size: 24px 24px;
+  cursor: pointer;
+  border-style: none;
+  padding: 12px;
+  z-index: 2;
+}
+
+.deck__delete-btn:hover {
+  opacity: 100%;
+}
