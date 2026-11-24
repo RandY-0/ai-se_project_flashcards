@@ -2,9 +2,9 @@
 @import url(./page.css);
 @import "./header.css";
 @import "./nav.css";
-@import "./decks.css";
+@import "./gallery.css";
 @import "./wrapping-row.css";
-@import "./deck.css";
+@import "./card.css";
 @import "./carousel.css";
 @import "./not-found.css";
 @import "./footer.css";

@@ -2,9 +2,9 @@ import { decks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 
-const deckContainerEl = document.querySelector(".decks__list");
+const deckContainerEl = document.querySelector(".gallery__list");
 const deckTemplateEl = document.querySelector("#deckTemplate");
-const homeSection = document.querySelector("#decks");
+const homeSection = document.querySelector("#home");
 const carousalSection = document.querySelector("#carousel");
 const notFoundSection = document.querySelector("#not-found");
 const mainSection = document.querySelector(".page__main-content");
@@ -18,21 +18,21 @@ function renderHomeView() {
   function createDeckEl(item) {
     const cloneEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
 
-    const deckTitle = cloneEl.querySelector(".deck__title");
+    const deckTitle = cloneEl.querySelector(".card__title");
     deckTitle.textContent = item.name;
 
-    const deleteBtn = cloneEl.querySelector(".deck__delete-btn");
+    const deleteBtn = cloneEl.querySelector(".card__delete-btn");
     deleteBtn.addEventListener("click", () => {
       cloneEl.remove();
     });
 
     const color = hexToString(item.color);
-    cloneEl.classList.add(`deck_color_${color}`);
+    cloneEl.classList.add(`card_color_${color}`);
 
-    const deckCount = cloneEl.querySelector(".deck__count");
+    const deckCount = cloneEl.querySelector(".card__count");
     deckCount.textContent = `${item.cards.length} cards`;
 
-    const deckLink = cloneEl.querySelector(".deck__link");
+    const deckLink = cloneEl.querySelector(".card__link");
     deckLink.href = `#carousel/${item.id}`;
 
     return cloneEl;
