@@ -1,18 +1,26 @@
 import { decks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
+import { renderDeckView } from "./deck-view.js";
 
 const deckContainerEl = document.querySelector(".gallery__list");
 const deckTemplateEl = document.querySelector("#deckTemplate");
 const homeSection = document.querySelector("#home");
 const carousalSection = document.querySelector("#carousel");
+const deckSection = document.querySelector("#deck-view");
+const practiceBtn = deckSection.querySelector(".gallery__practice-btn");
 const notFoundSection = document.querySelector("#not-found");
 const mainSection = document.querySelector(".page__main-content");
+
+practiceBtn.addEventListener("click", () => {
+  window.location.hash = `carousel/${practiceBtn.dataset.deckId}`;
+});
 
 function renderHomeView() {
   homeSection.style.display = "block";
   notFoundSection.style.display = "none";
   carousalSection.style.display = "none";
+  deckSection.style.display = "none";
   mainSection.classList.remove("page__main-content_location_carousel");
 
   function createDeckEl(item) {
@@ -33,7 +41,8 @@ function renderHomeView() {
     deckCount.textContent = `${item.cards.length} cards`;
 
     const deckLink = cloneEl.querySelector(".card__link");
-    deckLink.href = `#carousel/${item.id}`;
+    // deckLink.href = `#carousel/${item.id}`;
+    deckLink.href = `#deck/${item.id}`;
 
     return cloneEl;
   }
@@ -43,6 +52,10 @@ function renderHomeView() {
     deckContainerEl.prepend(deckEl);
   }
 
+  deckContainerEl.querySelectorAll("li.card").forEach((cardEl) => {
+    cardEl.remove();
+  });
+
   decks.forEach(renderDeckEl);
 }
 
@@ -50,6 +63,7 @@ function renderNotFoundView() {
   homeSection.style.display = "none";
   notFoundSection.style.display = "flex";
   carousalSection.style.display = "none";
+  deckSection.style.display = "none";
   mainSection.classList.remove("page__main-content_location_carousel");
 }
 
@@ -72,8 +86,26 @@ function router() {
     homeSection.style.display = "none";
     notFoundSection.style.display = "none";
     carousalSection.style.display = "flex";
+    deckSection.style.display = "none";
     mainSection.classList.add("page__main-content_location_carousel");
     renderCarouselView(deck);
+  } else if (hash.startsWith("deck/")) {
+    const deckId = hash.split("/")[1];
+    const deck = getDeckByID(deckId);
+
+    if (!deck) {
+      renderNotFoundView();
+
+      //guard clause -emergency stop button for the function-
+      return;
+    }
+
+    homeSection.style.display = "none";
+    notFoundSection.style.display = "none";
+    carousalSection.style.display = "none";
+    deckSection.style.display = "block";
+    mainSection.classList.remove("page__main-content_location_carousel");
+    renderDeckView(deck);
   } else {
     renderNotFoundView();
   }
