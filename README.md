@@ -12,6 +12,12 @@ each of which can be viewed in a carousel.
 
 - Card Flipping Mechanism: Instantly toggle between questions and answers.
 
+- Responsive design that dapts layouts, typography, and controls cleanly across desktop, tablet, and mobile screen sizes.
+
+- Confirmation modal that prompts for confirmation before deleting a deck, preventing accidental data loss.
+
+- Open deck view to inspect its cards, and interact with deck contents directly.
+
 ## Technologies
 
 - HTML: Semantic markup utilizing HTML templates (<template>) for efficient DOM cloning and rendering.
