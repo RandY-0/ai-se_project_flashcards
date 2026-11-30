@@ -3,36 +3,77 @@
     padding-bottom: 100px;
   }
 
+  .page_no-mobile-bar {
+    padding-bottom: 0;
+  }
+
   .page::after {
     content: "";
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 156px;
+    height: 200px;
     background: linear-gradient(transparent, #ececec 35%);
     pointer-events: none;
     z-index: 1;
   }
 
-  .gallery__new-card-btn {
+  .page_no-mobile-bar::after {
+    display: none;
+  }
+
+  .gallery__new-card-btn,
+  .gallery__practice-btn {
     position: fixed;
     padding: 16px 8px;
     justify-content: center;
-    bottom: 25px;
+    bottom: 60px;
     font-size: 16px;
     font-weight: 500;
     line-height: 100%;
     border-radius: 8px;
     background-color: #1a1a1a;
     color: #ffffff;
+    aspect-ratio: auto;
+    height: auto;
+    margin: 0 auto;
+    z-index: 2;
+  }
+  .gallery__new-card-btn {
     width: calc(100% - 40px);
     max-width: 353px;
-    aspect-ratio: auto;
     height: auto;
     left: 0;
     right: 0;
-    margin: 0 auto;
-    z-index: 2;
+  }
+  .gallery__practice-btn {
+    width: calc(50% - 30px);
+    height: auto;
+    left: auto;
+    right: 20px;
+    margin: 0;
+  }
+
+  .gallery__new-card-btn_location_deck-view {
+    width: calc(50% - 30px);
+    left: 20px;
+    right: auto;
+    margin: 0;
+    background-color: #d9d9d9;
+    color: #1a1a1a80;
+  }
+
+  footer {
+    position: fixed;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 16px 8px;
+  }
+
+  .footer__text {
+    margin-bottom: 0;
   }
 }

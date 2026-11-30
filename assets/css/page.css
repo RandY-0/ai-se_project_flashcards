@@ -32,4 +32,8 @@
   .page__main-content_location_carousel {
     margin-top: 100px;
   }
+
+  .page_no-mobile-bar .footer {
+    position: static;
+  }
 }
