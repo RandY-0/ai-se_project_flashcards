@@ -12,16 +12,26 @@ const practiceBtn = deckSection.querySelector(".gallery__practice-btn");
 const notFoundSection = document.querySelector("#not-found");
 const mainSection = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
+const viewSections = [
+  homeSection,
+  notFoundSection,
+  carousalSection,
+  deckSection,
+];
 
 practiceBtn.addEventListener("click", () => {
   window.location.hash = `carousel/${practiceBtn.dataset.deckId}`;
 });
 
+function showView(currentSection, display) {
+  viewSections.forEach((section) => {
+    section.style.display = "none";
+  });
+  currentSection.style.display = display;
+}
+
 function renderHomeView() {
-  homeSection.style.display = "block";
-  notFoundSection.style.display = "none";
-  carousalSection.style.display = "none";
-  deckSection.style.display = "none";
+  showView(homeSection, "block");
   mainSection.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
 
@@ -62,10 +72,7 @@ function renderHomeView() {
 }
 
 function renderNotFoundView() {
-  homeSection.style.display = "none";
-  notFoundSection.style.display = "flex";
-  carousalSection.style.display = "none";
-  deckSection.style.display = "none";
+  showView(notFoundSection, "flex");
   mainSection.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
 }
@@ -86,10 +93,7 @@ function router() {
       return;
     }
 
-    homeSection.style.display = "none";
-    notFoundSection.style.display = "none";
-    carousalSection.style.display = "flex";
-    deckSection.style.display = "none";
+    showView(carousalSection, "flex");
     mainSection.classList.add("page__main-content_location_carousel");
     pageEl.classList.add("page_no-mobile-bar");
 
@@ -105,10 +109,7 @@ function router() {
       return;
     }
 
-    homeSection.style.display = "none";
-    notFoundSection.style.display = "none";
-    carousalSection.style.display = "none";
-    deckSection.style.display = "block";
+    showView(deckSection, "block");
     mainSection.classList.remove("page__main-content_location_carousel");
     pageEl.classList.remove("page_no-mobile-bar");
     renderDeckView(deck);
