@@ -133,7 +133,7 @@
   border-radius: 20px;
   min-width: 353px;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   box-sizing: border-box;
   padding: 20px;
   grid-area: card;
@@ -154,5 +154,9 @@
     grid-template-areas:
       "card card card"
       "left-btn flip-btn right-btn";
+  }
+
+  .carousel__card {
+    aspect-ratio: 3 / 4;
   }
 }

@@ -2,6 +2,7 @@ import { decks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
+import { generateModal } from "./modal.js";
 
 const deckContainerEl = document.querySelector(".gallery__list");
 const deckTemplateEl = document.querySelector("#deckTemplate");
@@ -18,6 +19,12 @@ const viewSections = [
   carousalSection,
   deckSection,
 ];
+const openModal = generateModal({
+  modalEl: document.querySelector("#confirmation-modal"),
+  cancelBtnEl: document.querySelector(".modal__btn_type_cancel"),
+  confirmBtnEl: document.querySelector(".modal__btn_type_confirm"),
+  visibleClass: "modal_visible",
+});
 
 practiceBtn.addEventListener("click", () => {
   window.location.hash = `carousel/${practiceBtn.dataset.deckId}`;
@@ -42,8 +49,10 @@ function renderHomeView() {
     deckTitle.textContent = item.name;
 
     const deleteBtn = cloneEl.querySelector(".card__delete-btn");
+    // deleteBtn.addEventListener("click", () => {
+    //   cloneEl.remove();
     deleteBtn.addEventListener("click", () => {
-      cloneEl.remove();
+      openModal(() => cloneEl.remove());
     });
 
     const color = hexToString(item.color);

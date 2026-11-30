@@ -1,4 +1,5 @@
 import { hexToString } from "./colors.js";
+import { generateModal } from "./modal.js";
 
 function renderDeckView(deck) {
   const flashcardTemplateEl = document.querySelector("#flashcard-template");
@@ -6,6 +7,12 @@ function renderDeckView(deck) {
   const deckSectionTitle = deckSection.querySelector(".gallery__title");
   const practiceBtn = deckSection.querySelector(".gallery__practice-btn");
   const deckContainerEl = deckSection.querySelector(".gallery__list");
+  const openModal = generateModal({
+    modalEl: document.querySelector("#confirmation-modal"),
+    cancelBtnEl: document.querySelector(".modal__btn_type_cancel"),
+    confirmBtnEl: document.querySelector(".modal__btn_type_confirm"),
+    visibleClass: "modal_visible",
+  });
 
   deckSectionTitle.textContent = deck.name;
   practiceBtn.dataset.deckId = deck.id;
@@ -42,7 +49,7 @@ function renderDeckView(deck) {
     });
 
     deleteBtn.addEventListener("click", () => {
-      cloneEl.remove();
+      openModal(() => cloneEl.remove());
     });
 
     return cloneEl;
