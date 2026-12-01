@@ -29,3 +29,8 @@ each of which can be viewed in a carousel.
 ## Deployed Site
 
 Check out [this site](https://randy-0.github.io/ai-se_project_flashcards/) on GitHub Pages.
+
+## Project Pitch Video
+
+Check out [this video](https://www.loom.com/share/da3a9b31e7ef4bf9900f563800f20ed3), where I describe my
+project and some challenges I faced while building it.
