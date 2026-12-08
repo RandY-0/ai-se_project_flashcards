@@ -10,6 +10,8 @@ const homeSection = document.querySelector("#home");
 const carousalSection = document.querySelector("#carousel");
 const deckSection = document.querySelector("#deck-view");
 const practiceBtn = deckSection.querySelector(".gallery__practice-btn");
+const newDeckSection = document.querySelector("#new-deck-view");
+const newDeckBtn = document.querySelector(" #home .gallery__new-card-btn");
 const notFoundSection = document.querySelector("#not-found");
 const mainSection = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
@@ -18,6 +20,7 @@ const viewSections = [
   notFoundSection,
   carousalSection,
   deckSection,
+  newDeckSection,
 ];
 const openModal = generateModal({
   modalEl: document.querySelector("#confirmation-modal"),
@@ -28,6 +31,10 @@ const openModal = generateModal({
 
 practiceBtn.addEventListener("click", () => {
   window.location.hash = `carousel/${practiceBtn.dataset.deckId}`;
+});
+
+newDeckBtn.addEventListener("click", () => {
+  window.location.hash = "new-deck-view";
 });
 
 function showView(currentSection, display) {
@@ -122,6 +129,10 @@ function router() {
     mainSection.classList.remove("page__main-content_location_carousel");
     pageEl.classList.remove("page_no-mobile-bar");
     renderDeckView(deck);
+  } else if (hash === "new-deck-view") {
+    showView(newDeckSection, "flex");
+    mainSection.classList.remove("page__main-content_location_carousel");
+    pageEl.classList.add("page_no-mobile-bar");
   } else {
     renderNotFoundView();
   }
