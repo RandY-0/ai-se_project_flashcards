@@ -3,6 +3,7 @@ import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { generateModal } from "./modal.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 const deckContainerEl = document.querySelector(".gallery__list");
 const deckTemplateEl = document.querySelector("#deckTemplate");
@@ -133,6 +134,7 @@ function router() {
     showView(newDeckSection, "flex");
     mainSection.classList.remove("page__main-content_location_carousel");
     pageEl.classList.add("page_no-mobile-bar");
+    disableSubmitBtn();
   } else {
     renderNotFoundView();
   }
