@@ -5,6 +5,14 @@ const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const form = document.querySelector("#new-deck-form");
 const submitBtn = form.querySelector(".new-deck-view__create-deck-btn");
 const textarea = form.querySelector(".new-deck-view__textarea");
+const errorModal = document.querySelector("#error-modal");
+const closeBtn = errorModal.querySelector(".modal__btn_type_close");
+const errorMsg = errorModal.querySelector(".modal__error");
+
+function showError(message) {
+  errorMsg.textContent = message;
+  errorModal.classList.add("modal_visible");
+}
 
 function disableSubmitBtn() {
   submitBtn.disabled = false;
@@ -24,6 +32,26 @@ function slugify(str) {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+closeBtn.addEventListener("click", function () {
+  errorModal.classList.remove("modal_visible");
+  errorMsg.textContent = "";
+});
+
+function validateName(name) {
+  if (typeof name != "string" || name.length < 2 || name.length > 80) {
+    return null;
+  }
+  return name;
+}
+
+function parseJSON(jsonString) {
+  try {
+    return JSON.parse(jsonString);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -47,16 +75,46 @@ form.addEventListener("submit", (e) => {
   //   const formData = Object.fromEntries(new FormData(form));
   const formData = new FormData(e.target);
   const data = Object.fromEntries(formData.entries());
-  const jsonData = JSON.parse(textarea.value);
-  const id = slugify(`${jsonData.name}-${Date.now()}`);
-  const color = normalizeColor(data.color);
+  const jsonData = parseJSON(textarea.value);
+  if (jsonData === null || typeof jsonData !== "object") {
+    showError("The deck JSON must be a valid object.");
+    return;
+  }
 
-  decks.push({
+  const id = slugify(`${jsonData.name}-${Date.now()}`);
+  const colorValue = normalizeColor(data.color);
+  let isValid = true;
+
+  if (
+    typeof jsonData.color === "string" &&
+    jsonData.color.toLowerCase() !== colorValue
+  ) {
+    showError(
+      `The selected color (${colorValue}) conflicts with the deck color (${jsonData.color}).`,
+    );
+    return;
+  }
+
+  if (validateName(jsonData.name) === null) {
+    isValid = false;
+    showError("Name must be a string between 2 and 80 characters.");
+  }
+  if (!Array.isArray(jsonData.cards)) {
+    isValid = false;
+    showError("Cards must be an array.");
+  }
+
+  if (!isValid) {
+    return;
+  }
+  const deck = {
     id,
-    color,
+    color: colorValue,
     name: jsonData.name,
     cards: jsonData.cards,
-  });
+  };
+
+  decks.push(deck);
 
   window.location.hash = "deck/" + id;
 });
