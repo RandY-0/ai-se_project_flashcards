@@ -41,6 +41,13 @@ newDeckBtn.addEventListener("click", () => {
   window.location.hash = "new-deck-view";
 });
 
+/**
+ * Hides all registered views and displays the selected one.
+ *
+ * @param {HTMLElement} currentSection - The section to display.
+ * @param {string} display - The CSS display value to apply.
+ * @returns {void}
+ */
 function showView(currentSection, display) {
   viewSections.forEach((section) => {
     section.style.display = "none";
@@ -48,6 +55,13 @@ function showView(currentSection, display) {
   currentSection.style.display = display;
 }
 
+/**
+ * Creates a deck list item with its title, color, count, and actions.
+ *
+ * @param {{_id: string, name: string, color: string, cards: Array<{question: string, answer: string}>}} item
+ *   The deck represented by the list item.
+ * @returns {HTMLElement} The cloned and populated deck list item.
+ */
 function createDeckEl(item) {
   const cloneEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
 
@@ -81,29 +95,56 @@ function createDeckEl(item) {
   return cloneEl;
 }
 
+/**
+ * Prepends a rendered deck item to the deck gallery.
+ *
+ * @param {{_id: string, name: string, color: string, cards: Array<{question: string, answer: string}>}} item
+ *   The deck to add to the gallery.
+ * @returns {void}
+ */
 function renderDeckEl(item) {
   const deckEl = createDeckEl(item);
   deckContainerEl.prepend(deckEl);
 }
 
+/**
+ * Displays the home gallery and restores its page layout.
+ *
+ * @returns {void}
+ */
 function renderHomeView() {
   showView(homeSection, "block");
   mainSection.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
 }
 
+/**
+ * Displays the not-found view and restores its page layout.
+ *
+ * @returns {void}
+ */
 function renderNotFoundView() {
   showView(notFoundSection, "flex");
   mainSection.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
 }
 
+/**
+ * Displays the About view and restores its page layout.
+ *
+ * @returns {void}
+ */
 function renderAboutView() {
   showView(aboutPage, "block");
   mainSection.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
 }
 
+/**
+ * Displays the view requested by the current URL hash.
+ *
+ * @returns {void}
+ */
 function router() {
   const hash = window.location.hash.slice(1) || "home";
 

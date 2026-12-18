@@ -43,6 +43,12 @@ const inventory = {
   defaultItem: "unknown",
 };
 
+/**
+ * Finds the first inventory key matching a value, or returns the default item's value.
+ *
+ * @param {number|string} price - The price to search for.
+ * @returns {string} The matching item name or the default item name.
+ */
 function findItemByPrice(price) {
   const keys = Object.keys(inventory);
   const foundKey = keys.find((key) => inventory[key] === price);

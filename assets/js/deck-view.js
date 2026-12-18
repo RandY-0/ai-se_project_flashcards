@@ -1,6 +1,13 @@
 import { hexToString } from "./colors.js";
 import { generateModal } from "./modal.js";
 
+/**
+ * Renders the cards belonging to a deck in the deck detail view.
+ *
+ * @param {{_id: string, name: string, color: string, cards: Array<{question: string, answer: string}>}} deck
+ *   The deck to render.
+ * @returns {void}
+ */
 function renderDeckView(deck) {
   const flashcardTemplateEl = document.querySelector("#flashcard-template");
   const deckSection = document.querySelector("#deck-view");
@@ -23,6 +30,12 @@ function renderDeckView(deck) {
 
   const color = hexToString(deck.color);
 
+  /**
+   * Creates a flashcard element for a question and answer.
+   *
+   * @param {{question: string, answer: string}} cardData - The card content.
+   * @returns {HTMLElement} The rendered flashcard element.
+   */
   function createCard(cardData) {
     const cloneEl = flashcardTemplateEl.content
       .querySelector("li")
@@ -55,6 +68,12 @@ function renderDeckView(deck) {
     return cloneEl;
   }
 
+  /**
+   * Adds a rendered flashcard to the deck view.
+   *
+   * @param {{question: string, answer: string}} cardData - The card content.
+   * @returns {void}
+   */
   function renderCard(cardData) {
     const cardEl = createCard(cardData);
     deckContainerEl.append(cardEl);

@@ -10,11 +10,22 @@ const errorModal = document.querySelector("#error-modal");
 const closeBtn = errorModal.querySelector(".modal__btn_type_close");
 const errorMsg = errorModal.querySelector(".modal__error");
 
+/**
+ * Displays an error message in the error modal.
+ *
+ * @param {string|Error} message - The error text or error to display.
+ * @returns {void}
+ */
 function showError(message) {
   errorMsg.textContent = message;
   errorModal.classList.add("modal_visible");
 }
 
+/**
+ * Enables the new-deck form's submit button.
+ *
+ * @returns {void}
+ */
 function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
@@ -24,6 +35,12 @@ closeBtn.addEventListener("click", function () {
   errorMsg.textContent = "";
 });
 
+/**
+ * Checks whether a deck name is a string between 2 and 80 characters long.
+ *
+ * @param {unknown} name - The value to validate as a deck name.
+ * @returns {string|null} The valid name, or null if it is invalid.
+ */
 function validateName(name) {
   if (typeof name != "string" || name.length < 2 || name.length > 80) {
     return null;
@@ -31,6 +48,12 @@ function validateName(name) {
   return name;
 }
 
+/**
+ * Parses JSON text, returning null when parsing fails or the JSON value is null.
+ *
+ * @param {string} jsonString - The JSON text to parse.
+ * @returns {*} The parsed JSON value, or null if parsing fails or the JSON value is null.
+ */
 function parseJSON(jsonString) {
   try {
     return JSON.parse(jsonString);
@@ -44,8 +67,8 @@ function parseJSON(jsonString) {
  * Accepts values with or without a leading "#". Returns "#64d583" as a
  * fallback if the value is missing or not a valid 6-digit hex.
  *
- * @param {string|undefined} color
- * @returns {string}
+ * @param {string|undefined} color - The selected color value.
+ * @returns {string} A normalized hex color.
  */
 function normalizeColor(color) {
   if (!color) return "#64d583";
