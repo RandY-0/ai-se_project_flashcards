@@ -1,4 +1,5 @@
 import { fetchedDecks } from "./decks.js";
+import { addDeck } from "./api.js";
 
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 
@@ -16,22 +17,6 @@ function showError(message) {
 
 function disableSubmitBtn() {
   submitBtn.disabled = false;
-}
-
-/**
- * Converts a string to a URL-safe slug: lowercase with any run of
- * non-alphanumeric characters replaced by a single hyphen, and no leading or
- * trailing hyphens.
- *
- * @param {string} str
- * @returns {string}
- */
-function slugify(str) {
-  return str
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 closeBtn.addEventListener("click", function () {
@@ -81,7 +66,6 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  const id = slugify(`${jsonData.name}-${Date.now()}`);
   const colorValue = normalizeColor(data.color);
   let isValid = true;
 
@@ -107,16 +91,16 @@ form.addEventListener("submit", (e) => {
   if (!isValid) {
     return;
   }
-  const deck = {
-    _id: id,
-    color: colorValue,
+  addDeck({
     name: jsonData.name,
     cards: jsonData.cards,
-  };
-
-  fetchedDecks.push(deck);
-
-  window.location.hash = "deck/" + id;
+    color: colorValue,
+  })
+    .then((newDeck) => {
+      fetchedDecks.push(newDeck);
+      window.location.hash = "deck/" + newDeck._id;
+    })
+    .catch(showError);
 });
 
 export { disableSubmitBtn, showError };
