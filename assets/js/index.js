@@ -1,10 +1,10 @@
-import { fetchedDecks, getDeckByID } from "./decks.js";
+import { fetchedDecks, getDeckByID, removeDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { generateModal } from "./modal.js";
 import { disableSubmitBtn, showError } from "./new-deck-view.js";
-import { getDecks } from "./api.js";
+import { deleteDeck, getDecks } from "./api.js";
 
 const deckContainerEl = document.querySelector(".gallery__list");
 const deckTemplateEl = document.querySelector("#deckTemplate");
@@ -53,10 +53,17 @@ function createDeckEl(item) {
   deckTitle.textContent = item.name;
 
   const deleteBtn = cloneEl.querySelector(".card__delete-btn");
-  // deleteBtn.addEventListener("click", () => {
-  //   cloneEl.remove();
   deleteBtn.addEventListener("click", () => {
-    openModal(() => cloneEl.remove());
+    openModal(() => {
+      deleteDeck(item._id)
+        .then(() => {
+          cloneEl.remove();
+          removeDeckByID(item._id);
+        })
+        .catch(() => {
+          showError("Can't delete deck");
+        });
+    });
   });
 
   const color = hexToString(item.color);

@@ -771,4 +771,11 @@ function getDeckByID(deckId) {
   return fetchedDecks.find((deck) => deck._id === deckId);
 }
 
-export { decks, fetchedDecks, getDeckByID };
+function removeDeckByID(deckId) {
+  const index = fetchedDecks.findIndex((deck) => deck._id === deckId);
+  if (index !== -1) {
+    fetchedDecks.splice(index, 1);
+  }
+}
+
+export { decks, fetchedDecks, getDeckByID, removeDeckByID };
