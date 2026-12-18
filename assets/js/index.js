@@ -17,12 +17,14 @@ const newDeckBtn = document.querySelector(" #home .gallery__new-card-btn");
 const notFoundSection = document.querySelector("#not-found");
 const mainSection = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
+const aboutPage = document.querySelector("#about");
 const viewSections = [
   homeSection,
   notFoundSection,
   carousalSection,
   deckSection,
   newDeckSection,
+  aboutPage,
 ];
 const openModal = generateModal({
   modalEl: document.querySelector("#confirmation-modal"),
@@ -96,6 +98,12 @@ function renderNotFoundView() {
   pageEl.classList.remove("page_no-mobile-bar");
 }
 
+function renderAboutView() {
+  showView(aboutPage, "block");
+  mainSection.classList.remove("page__main-content_location_carousel");
+  pageEl.classList.remove("page_no-mobile-bar");
+}
+
 function router() {
   const hash = window.location.hash.slice(1) || "home";
 
@@ -137,6 +145,8 @@ function router() {
     mainSection.classList.remove("page__main-content_location_carousel");
     pageEl.classList.add("page_no-mobile-bar");
     disableSubmitBtn();
+  } else if (hash === "about") {
+    renderAboutView();
   } else {
     renderNotFoundView();
   }

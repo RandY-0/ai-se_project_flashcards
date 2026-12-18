@@ -26,7 +26,7 @@
       <nav class="nav">
         <ul class="nav__links">
           <li><a href="./" class="nav__link">My Decks</a></li>
-          <li><a href="" class="nav__link">About</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
           <!-- <li><a href="/carousel.html" class="nav__link">carousel</a></li> -->
         </ul>
       </nav>
@@ -236,6 +236,29 @@
             Create the Deck
           </button>
         </form>
+      </section>
+
+      <section id="about" class="about">
+        <h2 class="about__title">About the Flash Cards App</h2>
+        <p class="about__text">
+          In this Flash Cards App, you can create your decks of cards to
+          memorize study materials and practice them. It’s a student project
+          for the TripleTen AI-Assisted Software Engineering course.
+        </p>
+        <p class="about__text">
+          When creating a deck of cards, you have to paste/type JSON following
+          this schema:
+        </p>
+        <pre class="about__code"><code>{
+  "name": "Name",
+  "cards": [
+    {
+      "question": "Question?",
+      "answer": "Answer"
+    },
+    ...
+  ]
+}</code></pre>
       </section>
     </main>
 

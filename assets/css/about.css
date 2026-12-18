@@ -1,0 +1,35 @@
+.about {
+  max-width: 670px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about__title {
+  margin: 0 0 24px;
+  color: #1a1a1a;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about__text {
+  margin: 0 0 16px;
+  color: #1a1a1a;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.about__code {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 10px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background-color: #1a1a1acc;
+  color: #fff;
+  font-family: "DM Mono", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
