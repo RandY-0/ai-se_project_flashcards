@@ -29,6 +29,7 @@
 
 .carousel__grid {
   display: grid;
+  grid-template-columns: 44px minmax(0, 353px) 44px;
   grid-template-areas:
     "left-btn card right-btn"
     ". flip-btn .";
@@ -145,12 +146,16 @@
 }
 
 .carousel__card-text {
+  max-width: 100%;
   font-weight: 700;
   font-size: 32px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 600px) {
   .carousel__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
       "card card card"
       "left-btn flip-btn right-btn";

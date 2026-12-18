@@ -1,4 +1,4 @@
-import { getDeckByID } from "./decks.js";
+import { fetchedDecks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
@@ -66,8 +66,8 @@ function createDeckEl(item) {
   deckCount.textContent = `${item.cards.length} cards`;
 
   const deckLink = cloneEl.querySelector(".card__link");
-  // deckLink.href = `#carousel/${item.id}`;
-  deckLink.href = `#deck/${item.id}`;
+  // deckLink.href = `#carousel/${item._id}`;
+  deckLink.href = `#deck/${item._id}`;
 
   return cloneEl;
 }
@@ -137,6 +137,7 @@ function router() {
 
 getDecks()
   .then((decks) => {
+    fetchedDecks.push(...decks);
     decks.forEach(renderDeckEl);
   })
   .catch(() => {

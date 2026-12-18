@@ -1,4 +1,4 @@
-import { decks } from "./decks.js";
+import { fetchedDecks } from "./decks.js";
 
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 
@@ -108,13 +108,13 @@ form.addEventListener("submit", (e) => {
     return;
   }
   const deck = {
-    id,
+    _id: id,
     color: colorValue,
     name: jsonData.name,
     cards: jsonData.cards,
   };
 
-  decks.push(deck);
+  fetchedDecks.push(deck);
 
   window.location.hash = "deck/" + id;
 });

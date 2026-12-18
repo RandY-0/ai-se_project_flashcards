@@ -15,7 +15,7 @@ function renderDeckView(deck) {
   });
 
   deckSectionTitle.textContent = deck.name;
-  practiceBtn.dataset.deckId = deck.id;
+  practiceBtn.dataset.deckId = deck._id;
 
   deckContainerEl.querySelectorAll("li.card").forEach((cardEl) => {
     cardEl.remove();
