@@ -38,7 +38,7 @@ closeBtn.addEventListener("click", function () {
 /**
  * Checks whether a deck name is a string between 2 and 80 characters long.
  *
- * @param {unknown} name - The value to validate as a deck name.
+ * @param {*} name - The value to validate as a deck name.
  * @returns {string|null} The valid name, or null if it is invalid.
  */
 function validateName(name) {
@@ -67,8 +67,8 @@ function parseJSON(jsonString) {
  * Accepts values with or without a leading "#". Returns "#64d583" as a
  * fallback if the value is missing or not a valid 6-digit hex.
  *
- * @param {string|undefined} color - The selected color value.
- * @returns {string} A normalized hex color.
+ * @param {string|undefined} color
+ * @returns {string}
  */
 function normalizeColor(color) {
   if (!color) return "#64d583";
@@ -114,14 +114,23 @@ form.addEventListener("submit", (e) => {
   if (!isValid) {
     return;
   }
-  addDeck({
+  const deckData = {
     name: jsonData.name,
     cards: jsonData.cards,
     color: colorValue,
-  })
+  };
+  addDeck(deckData)
     .then((newDeck) => {
-      fetchedDecks.push(newDeck);
-      window.location.hash = "deck/" + newDeck._id;
+      const createdDeck = {
+        ...deckData,
+        ...newDeck,
+        cards:
+          Array.isArray(newDeck.cards) && newDeck.cards.length > 0
+            ? newDeck.cards
+            : deckData.cards,
+      };
+      fetchedDecks.push(createdDeck);
+      window.location.hash = "deck/" + createdDeck._id;
     })
     .catch(showError);
 });
