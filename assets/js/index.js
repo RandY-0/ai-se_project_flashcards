@@ -1,9 +1,10 @@
-import { decks, getDeckByID } from "./decks.js";
+import { getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { generateModal } from "./modal.js";
-import { disableSubmitBtn } from "./new-deck-view.js";
+import { disableSubmitBtn, showError } from "./new-deck-view.js";
+import { getDecks } from "./api.js";
 
 const deckContainerEl = document.querySelector(".gallery__list");
 const deckTemplateEl = document.querySelector("#deckTemplate");
@@ -45,47 +46,41 @@ function showView(currentSection, display) {
   currentSection.style.display = display;
 }
 
+function createDeckEl(item) {
+  const cloneEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
+
+  const deckTitle = cloneEl.querySelector(".card__title");
+  deckTitle.textContent = item.name;
+
+  const deleteBtn = cloneEl.querySelector(".card__delete-btn");
+  // deleteBtn.addEventListener("click", () => {
+  //   cloneEl.remove();
+  deleteBtn.addEventListener("click", () => {
+    openModal(() => cloneEl.remove());
+  });
+
+  const color = hexToString(item.color);
+  cloneEl.classList.add(`card_color_${color}`);
+
+  const deckCount = cloneEl.querySelector(".card__count");
+  deckCount.textContent = `${item.cards.length} cards`;
+
+  const deckLink = cloneEl.querySelector(".card__link");
+  // deckLink.href = `#carousel/${item.id}`;
+  deckLink.href = `#deck/${item.id}`;
+
+  return cloneEl;
+}
+
+function renderDeckEl(item) {
+  const deckEl = createDeckEl(item);
+  deckContainerEl.prepend(deckEl);
+}
+
 function renderHomeView() {
   showView(homeSection, "block");
   mainSection.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
-
-  function createDeckEl(item) {
-    const cloneEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
-
-    const deckTitle = cloneEl.querySelector(".card__title");
-    deckTitle.textContent = item.name;
-
-    const deleteBtn = cloneEl.querySelector(".card__delete-btn");
-    // deleteBtn.addEventListener("click", () => {
-    //   cloneEl.remove();
-    deleteBtn.addEventListener("click", () => {
-      openModal(() => cloneEl.remove());
-    });
-
-    const color = hexToString(item.color);
-    cloneEl.classList.add(`card_color_${color}`);
-
-    const deckCount = cloneEl.querySelector(".card__count");
-    deckCount.textContent = `${item.cards.length} cards`;
-
-    const deckLink = cloneEl.querySelector(".card__link");
-    // deckLink.href = `#carousel/${item.id}`;
-    deckLink.href = `#deck/${item.id}`;
-
-    return cloneEl;
-  }
-
-  function renderDeckEl(item) {
-    const deckEl = createDeckEl(item);
-    deckContainerEl.prepend(deckEl);
-  }
-
-  deckContainerEl.querySelectorAll("li.card").forEach((cardEl) => {
-    cardEl.remove();
-  });
-
-  decks.forEach(renderDeckEl);
 }
 
 function renderNotFoundView() {
@@ -140,5 +135,13 @@ function router() {
   }
 }
 
-window.addEventListener("DOMContentLoaded", router);
+getDecks()
+  .then((decks) => {
+    decks.forEach(renderDeckEl);
+  })
+  .catch(() => {
+    showError("Can't fetch decks");
+  })
+  .finally(() => router());
+
 window.addEventListener("hashchange", router);
