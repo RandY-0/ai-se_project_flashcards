@@ -6,17 +6,21 @@ each of which can be viewed in a carousel.
 
 ## Features
 
-- Dynamic Deck Navigation: Browse custom study decks with real-time progress indicators and card counts.
+- New Deck Form: Create custom study decks by submitting JSON with a deck name and flashcards, and choose a deck color.
 
-- Interactive Flashcard Carousel: Seamlessly navigate between cards with built-in boundary checks (disabling navigation buttons at the start or end of a deck).
+- API-Backed Decks: Load, create, and delete decks through a remote API connected to the project database.
 
-- Card Flipping Mechanism: Instantly toggle between questions and answers.
+- Modal Error Messages: Display validation and API errors in a modal.
 
-- Responsive design that dapts layouts, typography, and controls cleanly across desktop, tablet, and mobile screen sizes.
+- Dynamic Deck Navigation: Browse study decks and view their card counts.
 
-- Confirmation modal that prompts for confirmation before deleting a deck, preventing accidental data loss.
+- Interactive Flashcard Carousel: Navigate between cards with boundary checks, and flip each card to reveal its answer.
 
-- Open deck view to inspect its cards, and interact with deck contents directly.
+- Confirmation modal before deleting a deck to help prevent accidental data loss.
+
+- About page with an example of the JSON deck format.
+
+- Responsive design that adapts layouts, typography, and controls across desktop, tablet, and mobile screen sizes.
 
 ## Technologies
 
@@ -24,7 +28,7 @@ each of which can be viewed in a carousel.
 
 - CSS: Modular styling structured using the Block Element Modifier (BEM) methodology and custom color modifiers.
 
-- JavaScript: DOM manipulation, and hash-based routing.
+- JavaScript: DOM manipulation, hash-based routing, and remote API requests. Named functions throughout the JavaScript files are documented with JSDoc descriptions, parameter types, and return types.
 
 ## Deployed Site
 
